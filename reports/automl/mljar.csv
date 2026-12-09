@@ -1,0 +1,5 @@
+name,model_type,metric_type,metric_value,train_time
+1_Default_LightGBM,LightGBM,mae,53.577283,14.900000
+2_Default_Xgboost,Xgboost,mae,53.467823,14.190000
+3_Default_CatBoost,CatBoost,mae,58.464999,77.500000
+Ensemble,Ensemble,mae,52.924469,0.140000

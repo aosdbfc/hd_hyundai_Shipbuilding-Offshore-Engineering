@@ -1,0 +1,4 @@
+model,score_val,eval_metric,pred_time_val,fit_time,pred_time_val_marginal,fit_time_marginal,stack_level,can_infer,fit_order,selection_mae_h
+WeightedEnsemble_L2,-49.267924,mean_absolute_error,0.229473,237.549407,0.000000,0.130701,2,True,3,49.267924
+LightGBM,-49.353295,mean_absolute_error,0.172031,9.403056,0.172031,9.403056,1,True,1,49.353295
+CatBoost,-49.949647,mean_absolute_error,0.057442,228.015651,0.057442,228.015651,1,True,2,49.949647

@@ -1,0 +1,8 @@
+# Local competition data, predictions, models, and environments
+/data/
+/runs/
+/.venv*/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+logs.log

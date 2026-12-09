@@ -1,0 +1,10 @@
+{
+  "experiment": "baseline",
+  "seed": 42,
+  "threads": 6,
+  "iterations": 300,
+  "importance_rows": 8000,
+  "time_budget_s": 240,
+  "purged_fit_rows": 467,
+  "purged_tune_rows": 695
+}

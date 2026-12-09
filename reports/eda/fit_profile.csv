@@ -1,0 +1,2 @@
+fit_rows,mean_wait_h,zero_wait_pct,wait_ge_72h_pct,ports,ship_ids,duplicate_rows_excluding_sample_id,port_size_km2_median,depth_zero_rows,draught_zero_rows
+273890,58.552651774,41.411150462,18.389864544,103,18040,0,0.000551732,950,7488
