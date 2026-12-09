@@ -30,12 +30,30 @@ def encode_categories(features: FeatureSplits) -> FeatureSplits:
     )
 
 
+def make_lightgbm(seed: int, threads: int, iterations: int):
+    from lightgbm import LGBMRegressor
+
+    return LGBMRegressor(
+        objective="regression_l1", n_estimators=iterations, learning_rate=0.08,
+        num_leaves=31, min_child_samples=80, importance_type="gain", random_state=seed,
+        n_jobs=threads, deterministic=True, force_col_wise=True, verbosity=-1,
+    )
+
+
+def lightgbm_fit_options(tune: pd.DataFrame, target: pd.Series) -> dict:
+    from lightgbm import early_stopping
+
+    return {
+        "eval_set": [(tune, target)],
+        "eval_metric": "l1",
+        "callbacks": [early_stopping(35, verbose=False)],
+    }
+
+
 def run_baseline(
     data: Dataset, features: FeatureSplits, output: Path, seed: int,
     threads: int, iterations: int, importance_rows: int,
 ) -> None:
-    from lightgbm import LGBMRegressor, early_stopping
-
     features = encode_categories(features)
     y_fit, y_tune, y_holdout = (part[TARGET] for part in (data.fit, data.tune, data.holdout))
     median = y_fit.median()
@@ -52,16 +70,11 @@ def run_baseline(
     }
     for name, columns in variants.items():
         cols = list(columns)
-        model = LGBMRegressor(
-            objective="regression_l1", n_estimators=iterations, learning_rate=0.08,
-            num_leaves=31, min_child_samples=80, importance_type="gain", random_state=seed,
-            n_jobs=threads, deterministic=True, force_col_wise=True, verbosity=-1,
-        )
+        model = make_lightgbm(seed, threads, iterations)
         print(f"Training LightGBM {name} ({len(cols)} features)", flush=True)
         start = perf_counter()
         model.fit(
-            features.fit[cols], y_fit, eval_set=[(features.tune[cols], y_tune)],
-            eval_metric="l1", callbacks=[early_stopping(35, verbose=False)],
+            features.fit[cols], y_fit, **lightgbm_fit_options(features.tune[cols], y_tune),
         )
         elapsed = perf_counter() - start
         score = {

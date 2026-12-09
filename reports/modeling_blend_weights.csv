@@ -1,0 +1,3 @@
+model,weight
+lightgbm,0.55
+catboost,0.45

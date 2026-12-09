@@ -2,6 +2,7 @@
 
 선박이 정박지에 도착한 시점(ATA)부터 접안할 때까지의 대기시간 `CI_HOUR`를 예측하는 회귀 실험입니다. 공식 수정본의 학습 데이터 391,939행과 추론 데이터 220,491행을 사용했습니다. [DACON 대회 소개](https://dacon.io/competitions/official/236158/overview/description) · [공식 데이터](https://dacon.io/competitions/official/236158/data)
 
+- [DACON형 모델링 노트북](notebooks/modeling.ipynb)
 - [실험 결과와 EDA](reports/README.md)
 - [파생변수 정의, 설계 가설과 검증 방법](docs/FEATURE_ENGINEERING.md)
 - [EDA 코드](ship_wait/eda.py) · [LightGBM 기준선과 중요도](ship_wait/baseline.py) · [세 AutoML 구현](ship_wait/automl.py)
@@ -21,6 +22,20 @@ uv pip install --python .venv-baseline/Scripts/python.exe -r requirements/baseli
 & ./.venv-baseline/Scripts/python.exe -m ship_wait eda --output runs/eda
 & ./.venv-baseline/Scripts/python.exe -m ship_wait baseline --output runs/baseline --predict-test
 ```
+
+### 모델별 학습
+
+[Ridge, Random Forest, LightGBM, XGBoost, CatBoost를 순서대로 실행하는 노트북](notebooks/modeling.ipynb)에서 설정과 실제 점수를 볼 수 있습니다. 각 모델에 공통 피처 37개를 제공하고, 튜닝 MAE 상위 두 모델을 앙상블 후보로 추가합니다. 튜닝 MAE가 가장 낮은 후보로 제출 파일을 생성합니다. [모델별 결과](reports/README.md#직접-학습한-모델-비교)
+
+```powershell
+uv venv --python 3.10 .venv-modeling
+uv pip install --python .venv-modeling/Scripts/python.exe -r requirements/modeling.txt
+& ./.venv-modeling/Scripts/python.exe -m ship_wait modeling --output runs/modeling --predict-test
+```
+
+`--models lightgbm xgboost catboost`처럼 학습할 모델을 지정할 수 있습니다. 노트북에서는 모델별 셀을 실행한 뒤 점수 비교 셀에서 실행한 후보를 평가합니다.
+
+### AutoML
 
 AutoML은 의존성이 서로 달라 프레임워크별 환경에서 실행합니다.
 
